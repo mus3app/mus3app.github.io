@@ -343,6 +343,7 @@ section { margin-top: var(--section); }
 .facts div { display: grid; gap: 4px; }
 .facts p { color: var(--mute); }
 .buy { display: grid; gap: var(--m); align-content: center; justify-items: start; }
+.price { display: grid; gap: calc(var(--m) / 4); }   /* налоговая оговорка — вплотную под суммой */
 .sum small { font-size: var(--lead-fs); font-weight: 400; letter-spacing: 0; color: var(--mute); margin-left: calc(var(--m) / 2); }
 @media (max-width: 720px) { .pricing { grid-template-columns: 1fr; } }
 
@@ -493,7 +494,7 @@ footer { margin: var(--section) 0 var(--m); }
         <div><h3>No subscription</h3><p>After the first year Mus3 keeps working. Renew at a discount for newer versions, or stay on yours.</p></div>
       </div>
       <div class="buy">
-        <p class="sum">$25<small>one‑time</small></p>
+        <div class="price"><p class="sum">$25<small>one‑time</small></p><p class="meta">Prices exclude VAT / local sales tax, which will be calculated at checkout.</p></div>
         <div class="row"><a class="btn btn-primary" data-todo="download" aria-disabled="true"><i class="dot"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2.5v9M3.5 8 7 11.5 10.5 8"/></svg></i><span>Free trial coming soon</span></a><a class="btn btn-ghost" data-todo="buy" aria-disabled="true">Buy for $25</a></div>
         <p class="meta"><span>macOS 14 Sonoma or later</span><span>Apple silicon &amp; Intel</span></p>
       </div>
@@ -527,7 +528,7 @@ footer { margin: var(--section) 0 var(--m); }
       <div class="cols">
         <div><span class="eyebrow">Mus3</span><a href="#features">Features</a><a href="#compare">How it compares</a><a href="#pricing">Pricing</a><a href="#faq">Questions</a></div>
         <div><span class="eyebrow">Site</span><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refund.html">Refunds</a><a href="mailto:hello@mus3.app">Contact</a></div>
-        <div><span class="eyebrow">Made by</span><span>Sasha Gikalo</span><span>Tag lookup: MusicBrainz and Cover Art Archive</span></div>
+        <div><span class="eyebrow">Made by</span><span>© 2026 Sasha Gikalo</span><span>Tag lookup: MusicBrainz and Cover Art Archive</span></div>
       </div>
     </div>
   </footer>
