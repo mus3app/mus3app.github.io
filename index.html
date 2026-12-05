@@ -351,7 +351,8 @@ section { margin-top: var(--section); }
 .final { text-align: center; display: grid; justify-items: center; gap: var(--m); padding: calc(var(--m) * 3) var(--m); }
 .final .lockup { display: flex; align-items: center; gap: calc(var(--m) * .6); font-size: calc(var(--lead-fs) * 3.605 / .7); }   /* тот же кегль слова, что в первом экране */
 .final .lockup .name { font: 400 1em/.85 var(--display); letter-spacing: 0; }
-.final .lockup .glyph { position: relative; top: var(--display-cap); }
+/* знак здесь — цветная картинка, не маска: в Safari маска внутри стеклянного блока (isolation + подложки ::before/::after) не рисовалась */
+.final .lockup .mark { display: block; flex: none; height: var(--display-cap-h); width: auto; position: relative; top: var(--display-cap); }
 .final .three { background: var(--mark); -webkit-background-clip: text; background-clip: text; color: transparent; display: inline-block; padding: .15em 0; margin: -.15em 0; }
 @media (max-width: 980px) { .final .lockup { font-size: clamp(56px, 12vw, 150px); } }
 
@@ -517,7 +518,7 @@ footer { margin: var(--section) 0 var(--m); }
 
   <!-- 7. Последний экран: знак и слово, кнопка, факты одной строкой -->
   <section class="final block" id="download">
-    <div class="lockup"><i class="glyph"></i><h2 class="name">Mus<span class="three">3</span></h2></div>
+    <div class="lockup"><img class="mark" src="assets/mark.png" width="259" height="300" alt=""><h2 class="name">Mus<span class="three">3</span></h2></div>
     <a class="btn btn-primary" data-todo="download" aria-disabled="true"><i class="dot"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2.5v9M3.5 8 7 11.5 10.5 8"/></svg></i><span>Free trial coming soon</span></a>
     <p class="meta"><span>$25 once</span><span>30‑day free trial</span><span>No account</span><span>macOS 14 or later</span><span>Apple silicon &amp; Intel</span></p>
   </section>
