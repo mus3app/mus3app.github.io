@@ -165,8 +165,7 @@ section { margin-top: var(--section); }
                       backdrop-filter: blur(var(--nav-blur)) saturate(var(--nav-sat)) brightness(var(--nav-dim));
                       box-shadow: var(--glass-edge); }
 .logo { display: flex; align-items: center; gap: 8px; font: 400 24px/1 var(--display); letter-spacing: .02em; flex-shrink: 0; white-space: nowrap; }
-.glyph { display: block; flex: none; height: var(--display-cap-h); width: calc(var(--display-cap-h) * var(--mark-ratio)); background: var(--mark);   /* знак ростом с прописные MUS3 */
-  -webkit-mask: url(assets/symbol.png) center / 100% 100% no-repeat; mask: url(assets/symbol.png) center / 100% 100% no-repeat; }
+.glyph { display: block; flex: none; height: var(--display-cap-h); width: auto; }   /* знак ростом с прописные MUS3 — цветная картинка assets/mark.png (маска в Safari местами не рисовалась) */
 .nav .logo .glyph { margin-left: calc((var(--h-nav) - var(--display-cap-h)) / 2 - var(--nav-pad)); }   /* на равном отступе от торца */
 .nav .logo span { position: relative; top: calc(-1 * var(--display-cap)); }   /* середина прописных Bebas — на середине знака */
 .nav .logo small { font: 400 15px/1 var(--sans); letter-spacing: 0; color: var(--mute); }   /* «music player» — кеглем ссылок шапки, приглушённо */
@@ -377,7 +376,7 @@ footer { margin: var(--section) 0 var(--m); }
 <!-- 0. Шапка -->
 <div class="wrap nav">
   <div class="bar">
-    <a class="logo" href="#top"><i class="glyph"></i><span>Mus3 <small>music player</small></span></a>
+    <a class="logo" href="#top"><img class="glyph" src="assets/mark.png" width="259" height="300" alt=""><span>Mus3 <small>music player</small></span></a>
     <nav class="links"><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">Questions</a></nav>
     <a class="btn btn-primary" href="#pricing"><i class="dot"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2.5v9M3.5 8 7 11.5 10.5 8"/></svg></i><span>Download</span></a>
   </div>
