@@ -181,7 +181,10 @@ section { margin-top: var(--section); }
    Высота слова = высота слогана: от верха прописных первой строки до базовой третьей (системный шрифт, строка 1.45: верх прописных .400f, базовая третьей 4.005f → 3.605f).
    Bebas: прописные .7 кегля → кегль слова 3.605f / .7; при строке .85 верх прописных .025 кегля от верха.
    Знак ростом с тот же текст и стоит вровень с ним. Уже 980 — знак и слово в ряд, слоган под ними, по центру */
-.intro { --lead-fs: clamp(19px, 2vw, 22px); --text-h: calc(var(--lead-fs) * 3.605); --name-fs: calc(var(--text-h) / .7);
+.intro { --lead-base: clamp(19px, 2vw, 22px); --lines: 4;   /* слоган в --lines строк; знак и слово — прежнего роста (как три строки кегля --lead-base) */
+  --text-h: calc(var(--lead-base) * 3.605);
+  --lead-fs: calc(var(--text-h) / (.705 + (var(--lines) - 1) * 1.45));   /* кегль слогана: --lines строк занимают ту же высоту (верх прописных .400f, база n-й строки 1.105f + (n−1)·1.45f) */
+  --name-fs: calc(var(--text-h) / .7);
   --cap-top: calc(var(--lead-fs) * .400);
   display: grid; grid-template-columns: repeat(3, auto); grid-template-areas: "mark word lead"; justify-content: center; align-items: start;
   column-gap: var(--m); row-gap: var(--m); text-align: left; }
@@ -191,9 +194,9 @@ section { margin-top: var(--section); }
 .hero .intro .lead { grid-area: lead; font: 400 var(--lead-fs)/1.45 var(--sans); color: var(--dark-mute); max-width: none; margin: 0; }
 .intro .lead b { font-weight: 600; color: var(--dark-ink); }
 @media (max-width: 980px) {
-  .intro { grid-template-columns: 1fr auto auto 1fr; grid-template-areas: ". mark word ." "lead lead lead lead"; }   /* знак вплотную к слову, слоган под ними */
+  .intro { --lead-fs: var(--lead-base); grid-template-columns: 1fr auto auto 1fr; grid-template-areas: ". mark word ." "lead lead lead lead"; }   /* знак вплотную к слову, слоган под ними — обычным кеглем */
   .hero .intro .lead { text-align: center; } }
-@media (min-width: 721px) { .intro .lead { white-space: nowrap; } }   /* слоган — ровно три строки: знак и слово ростом с них (--text-h = 3 строки); строка не переносится */
+@media (min-width: 721px) { .intro .lead { white-space: nowrap; } }   /* слоган — ровно --lines строк, вровень со знаком и словом; строка не переносится */
 @media (max-width: 720px) { .intro .lead br { display: none; } }
 /* «3» — в цветах знака */
 .intro .three { background: var(--mark);
@@ -385,7 +388,7 @@ footer { margin: var(--section) 0 var(--m); }
     <div class="intro">
       <div class="emblem" aria-hidden="true"><i class="glow"></i><i class="half l"></i><i class="half r"></i></div>
       <h1 class="name">Mus<span class="three">3</span></h1>
-      <p class="lead">Player. Library. Tag editor. <br>Tag Tree. Tabs. Auto‑playlists. <br>Your files. Pay once. No account.</p>
+      <p class="lead">Player. Library. Tag editor. <br>Tag Tree. Tabs. <br>Auto‑playlists. Inbox. <br>Your files. Pay once. No account.</p>
     </div>
     <div class="scenes" data-scenes role="group" aria-label="Show a feature"></div>
     <p class="scene-line" data-scene-line aria-live="polite"></p>
